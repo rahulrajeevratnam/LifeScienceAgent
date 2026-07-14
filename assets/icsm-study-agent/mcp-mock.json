@@ -1,0 +1,176 @@
+{
+  "servers": {
+    "icsm-study-service": {
+      "tools": {
+        "fetch_programs": {
+          "description": "Fetch available clinical programs from ICSM",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "filter_active": {
+                "type": "boolean",
+                "description": "If True, return only active programs"
+              }
+            }
+          },
+          "mock_response": {
+            "programs": [
+              {
+                "programId": "PROG-001",
+                "programName": "Oncology Pipeline Program Alpha",
+                "therapeuticArea": "Oncology",
+                "isActive": true
+              },
+              {
+                "programId": "PROG-002",
+                "programName": "Cardiology Research Program Beta",
+                "therapeuticArea": "Cardiology",
+                "isActive": true
+              },
+              {
+                "programId": "PROG-003",
+                "programName": "Neurology Discovery Program Gamma",
+                "therapeuticArea": "Neurology",
+                "isActive": true
+              }
+            ],
+            "count": 3
+          }
+        },
+        "fetch_configurations": {
+          "description": "Fetch study configuration templates from ICSM",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "study_type": {
+                "type": "string",
+                "description": "Optional study type filter"
+              }
+            }
+          },
+          "mock_response": {
+            "configurations": [
+              {
+                "configId": "CFG-INT-001",
+                "studyType": "Interventional",
+                "requiredFields": ["studyTitle", "studyNumber", "programId", "studyPhase", "therapeuticArea", "sponsorName"],
+                "optionalFields": ["primaryObjective", "secondaryObjectives"]
+              },
+              {
+                "configId": "CFG-OBS-001",
+                "studyType": "Observational",
+                "requiredFields": ["studyTitle", "studyNumber", "programId", "therapeuticArea"],
+                "optionalFields": ["studyPhase", "primaryObjective"]
+              }
+            ],
+            "count": 2
+          }
+        },
+        "fetch_studies": {
+          "description": "Fetch existing clinical studies with optional filters",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "program_id": {
+                "type": "string",
+                "description": "Filter by program ID"
+              },
+              "study_phase": {
+                "type": "string",
+                "description": "Filter by study phase"
+              },
+              "status": {
+                "type": "string",
+                "description": "Filter by status"
+              },
+              "top": {
+                "type": "integer",
+                "description": "Max results"
+              }
+            }
+          },
+          "mock_response": {
+            "studies": [
+              {
+                "studyId": "STD-2024-001",
+                "studyTitle": "A Phase II Study of Compound X in Advanced Solid Tumors",
+                "studyNumber": "PRO-2024-001",
+                "programId": "PROG-001",
+                "studyPhase": "Phase II",
+                "therapeuticArea": "Oncology",
+                "status": "Active"
+              },
+              {
+                "studyId": "STD-2024-002",
+                "studyTitle": "A Phase III Randomized Controlled Trial for Hypertension",
+                "studyNumber": "PRO-2024-002",
+                "programId": "PROG-002",
+                "studyPhase": "Phase III",
+                "therapeuticArea": "Cardiology",
+                "status": "Active"
+              }
+            ],
+            "count": 2
+          }
+        },
+        "get_study_details": {
+          "description": "Get complete details for a specific study by ID",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "study_id": {
+                "type": "string",
+                "description": "The study ID to retrieve"
+              }
+            },
+            "required": ["study_id"]
+          },
+          "mock_response": {
+            "studyId": "STD-2024-001",
+            "studyTitle": "A Phase II Study of Compound X in Advanced Solid Tumors",
+            "studyNumber": "PRO-2024-001",
+            "programId": "PROG-001",
+            "programName": "Oncology Pipeline Program Alpha",
+            "studyPhase": "Phase II",
+            "therapeuticArea": "Oncology",
+            "studyType": "Interventional",
+            "sponsorName": "Pharma Corp",
+            "primaryObjective": "To evaluate the efficacy and safety of Compound X",
+            "status": "Active",
+            "createdAt": "2024-01-15T10:00:00Z",
+            "updatedAt": "2024-06-01T14:30:00Z"
+          }
+        },
+        "create_study": {
+          "description": "Create a new clinical study in ICSM",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "study_title": {"type": "string", "description": "Full title of the clinical study"},
+              "study_number": {"type": "string", "description": "Unique study/protocol number"},
+              "program_id": {"type": "string", "description": "Program ID"},
+              "study_phase": {"type": "string", "description": "Clinical phase"},
+              "therapeutic_area": {"type": "string", "description": "Therapeutic area"},
+              "sponsor_name": {"type": "string", "description": "Sponsor name"},
+              "primary_objective": {"type": "string", "description": "Primary objective"},
+              "study_type": {"type": "string", "description": "Study type"},
+              "confirmed": {"type": "boolean", "description": "Explicit user confirmation"}
+            },
+            "required": ["study_title", "study_number", "program_id", "study_phase", "therapeutic_area", "confirmed"]
+          },
+          "mock_response": {
+            "success": true,
+            "message": "Study created successfully.",
+            "study": {
+              "studyId": "STD-2024-NEW",
+              "studyTitle": "Mock Created Study",
+              "studyNumber": "PRO-2024-MOCK",
+              "status": "Draft",
+              "createdAt": "2024-12-01T10:00:00Z"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "summary": {
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "score": 100.0
+  },
+  "sections": [
+    {
+      "name": "Structure Tests",
+      "marker": "structure",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "score": 0.0,
+      "tests": []
+    },
+    {
+      "name": "Server Tests",
+      "marker": "server",
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "score": 0.0,
+      "tests": []
+    },
+    {
+      "name": "Agent Tests",
+      "marker": "agent_tests",
+      "total": 34,
+      "passed": 34,
+      "failed": 0,
+      "skipped": 0,
+      "score": 100.0,
+      "tests": [
+        {
+          "name": "test_fetch_programs_returns_list",
+          "outcome": "passed",
+          "duration": 0.1901
+        },
+        {
+          "name": "test_fetch_programs_no_filter",
+          "outcome": "passed",
+          "duration": 0.0015
+        },
+        {
+          "name": "test_fetch_programs_api_error_raises_tool_exception",
+          "outcome": "passed",
+          "duration": 0.0021
+        },
+        {
+          "name": "test_fetch_configurations_returns_list",
+          "outcome": "passed",
+          "duration": 0.0014
+        },
+        {
+          "name": "test_fetch_configurations_with_filter",
+          "outcome": "passed",
+          "duration": 0.0013
+        },
+        {
+          "name": "test_fetch_studies_returns_list",
+          "outcome": "passed",
+          "duration": 0.0016
+        },
+        {
+          "name": "test_fetch_studies_with_program_filter",
+          "outcome": "passed",
+          "duration": 0.0013
+        },
+        {
+          "name": "test_get_study_details_returns_data",
+          "outcome": "passed",
+          "duration": 0.0013
+        },
+        {
+          "name": "test_create_study_without_confirmation_raises_exception",
+          "outcome": "passed",
+          "duration": 0.0008
+        },
+        {
+          "name": "test_create_study_with_confirmation_calls_api",
+          "outcome": "passed",
+          "duration": 0.0013
+        },
+        {
+          "name": "test_create_study_confirmed_false_never_calls_api",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_create_study_api_error_raises_tool_exception",
+          "outcome": "passed",
+          "duration": 0.0011
+        },
+        {
+          "name": "test_get_icsm_tools_returns_five_tools",
+          "outcome": "passed",
+          "duration": 0.0005
+        },
+        {
+          "name": "test_create_study_tool_description_warns_about_confirmation",
+          "outcome": "passed",
+          "duration": 0.0003
+        },
+        {
+          "name": "test_get_icsm_token_raises_when_env_missing",
+          "outcome": "passed",
+          "duration": 0.0005
+        },
+        {
+          "name": "test_get_icsm_token_uses_cache",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_icsm_token_fetches_new_when_expired",
+          "outcome": "passed",
+          "duration": 0.0011
+        },
+        {
+          "name": "test_get_icsm_base_url_raises_when_missing",
+          "outcome": "passed",
+          "duration": 0.0004
+        },
+        {
+          "name": "test_get_icsm_base_url_strips_trailing_slash",
+          "outcome": "passed",
+          "duration": 0.0002
+        },
+        {
+          "name": "test_get_mcp_tools_returns_mock_tools_in_testing_mode",
+          "outcome": "passed",
+          "duration": 0.003
+        },
+        {
+          "name": "test_get_mcp_tools_returns_empty_when_mock_file_missing",
+          "outcome": "passed",
+          "duration": 0.0004
+        },
+        {
+          "name": "test_set_and_get_user_token",
+          "outcome": "passed",
+          "duration": 0.0003
+        },
+        {
+          "name": "test_mock_tool_coroutine_returns_json_string",
+          "outcome": "passed",
+          "duration": 0.0011
+        },
+        {
+          "name": "test_enhance_tool_description_with_fragment_name",
+          "outcome": "passed",
+          "duration": 0.0006
+        },
+        {
+          "name": "test_enhance_tool_description_uses_server_name_fallback",
+          "outcome": "passed",
+          "duration": 0.0006
+        },
+        {
+          "name": "test_enhance_tool_description_none_tool",
+          "outcome": "passed",
+          "duration": 0.0004
+        },
+        {
+          "name": "test_enhance_tool_name_simple_server",
+          "outcome": "passed",
+          "duration": 0.0006
+        },
+        {
+          "name": "test_enhance_tool_name_namespaced_server",
+          "outcome": "passed",
+          "duration": 0.0004
+        },
+        {
+          "name": "test_enhance_tool_name_truncation",
+          "outcome": "passed",
+          "duration": 0.0004
+        },
+        {
+          "name": "test_enhance_tool_name_none_tool",
+          "outcome": "passed",
+          "duration": 0.0003
+        },
+        {
+          "name": "test_call_mcp_tool_with_retry_raises_value_error_for_none_tool",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_call_mcp_tool_with_retry_success",
+          "outcome": "passed",
+          "duration": 0.0007
+        },
+        {
+          "name": "test_call_mcp_tool_response_truncated",
+          "outcome": "passed",
+          "duration": 0.001
+        },
+        {
+          "name": "test_call_mcp_tool_non_retryable_error_raises_immediately",
+          "outcome": "passed",
+          "duration": 0.0028
+        }
+      ]
+    }
+  ]
+}

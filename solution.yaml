@@ -1,0 +1,10 @@
+apiVersion: solution.sap/v1
+kind: Solution
+
+metadata:
+  name: icsm-study-agent-40d3b
+  version: 1.0.0
+  description: AI agent for guided clinical study creation and data retrieval in SAP Intelligent Clinical Supply Management (ICSM) for Planning
+
+assets:
+  - ref: ./assets/icsm-study-agent/asset.yaml

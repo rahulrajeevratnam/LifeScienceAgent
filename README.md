@@ -1,2 +1,0 @@
-# LifeScienceAgent
-Life Science Agent
